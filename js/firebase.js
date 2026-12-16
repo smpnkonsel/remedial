@@ -8,13 +8,13 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD-cLCP8IV-Z6CetTujeOCpZM5XT3Apirg",
-  authDomain: "apk-remedial.firebaseapp.com",
-  projectId: "apk-remedial",
-  storageBucket: "apk-remedial.firebasestorage.app",
-  messagingSenderId: "534424476763",
-  appId: "1:534424476763:web:230ed1ee384e2b977a737e",
-  measurementId: "G-W91R7DFP5Z"
+  apiKey: "AIzaSyB9kC1MVlRbwAMe8Xl4le9VHbNqShehYOs",
+  authDomain: "apk-penilaian-264fd.firebaseapp.com",
+  projectId: "apk-penilaian-264fd",
+  storageBucket: "apk-penilaian-264fd.firebasestorage.app",
+  messagingSenderId: "534943971614",
+  appId: "1:534943971614:web:965526511ebc79b59af10f",
+  measurementId: "G-D42Z9Q9S0K"
 };
 
 const app = initializeApp(firebaseConfig);
