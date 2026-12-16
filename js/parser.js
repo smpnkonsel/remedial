@@ -818,23 +818,17 @@ function parseLama(doc, kunci) {
 }
 
 export function parseSoalBaru(html, kunci) {
-  const doc = new DOMParser().parseFromString(
-    html,
-    'text/html'
-  );
+  const doc = new DOMParser().parseFromString(html, 'text/html');
 
-  // Format baru dipakai hanya bila dokumen memuat bagian
-  // kompleks, benar/salah, atau menjodohkan. Dokumen pilihan
-  // ganda biasa tetap memakai aturan lama.
   const bagian = pecahBagian(bacaElemen(doc));
 
-  const baru = bagian.some(b =>
-    b.mode === 'kompleks' || b.mode === 'bs' || b.mode === 'jodoh'
-  );
+  // bagian[0] selalu ada (teks sebelum judul pertama).
+  // Jika ada lebih dari satu bagian, berarti ada judul yang dikenal
+  // -> pakai format baru, apa pun kombinasinya.
+  const baru = bagian.length > 1;
 
   if (baru) {
     const hasil = bangunDokumenBaru(bagian);
-
     if (hasil.length) return hasil;
   }
 

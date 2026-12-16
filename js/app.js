@@ -4,11 +4,14 @@ import { buatLjk } from "./ljk.js";
 import { buatNilai } from "./nilai.js";
 import { buatLaporan } from "./laporan.js";
 import { buatBankSoal } from "./banksoal.js";
+import { buatKodeSoal } from "./kodesoal.js";
+import { buatNilaiKode } from "./nilaikode.js";
 
 /* =====================================================================
    Penilaian Guru
    Input Nilai ada di nilai.js, laporan di laporan.js,
    Data Siswa di datasiswa.js, Koreksi LJK di ljk.js,
+   Kode Soal di kodesoal.js, Nilai Kode di nilaikode.js,
    koneksi database di firebase.js.
    ===================================================================== */
 
@@ -180,6 +183,8 @@ const namaHalaman = {
   beranda: "Dashboard",
   siswa: "Data Siswa",
   banksoal: "Bank Soal",
+  kodesoal: "Kode Soal",
+  nilaikode: "Nilai Kode",
   nilai: "Input Nilai",
   ljk: "Koreksi LJK",
   rekap: "Rekap Nilai",
@@ -297,12 +302,21 @@ const rBankSoal = buatBankSoal({
   daftarMapel: DAFTAR_MAPEL
 });
 
+// Modul Kode Soal: buat dan kelola kode (js/kodesoal.js)
+const rKodeSoal = buatKodeSoal({ $, esc, toast, db });
+
+// Modul Nilai Kode: nilai siswa per kode (js/nilaikode.js)
+const rNilaiKode = buatNilaiKode({ $, esc, toast, db });
+
 function render() {
   if (!ready) {
     $("view").innerHTML = '<div class="card msg">Memuat data…</div>';
     return;
   }
-const halaman = { beranda: rBeranda, siswa: rSiswa, nilai: rNilai, ljk: rLjk, banksoal: rBankSoal, ...laporan };
+  const halaman = {
+    beranda: rBeranda, siswa: rSiswa, nilai: rNilai, ljk: rLjk,
+    banksoal: rBankSoal, kodesoal: rKodeSoal, nilaikode: rNilaiKode, ...laporan
+  };
   halaman[page]();
 }
 
@@ -324,6 +338,8 @@ function rBeranda() {
       <div class="menu">
         <div class="m" data-go="siswa"><div class="i">👥</div><b>Data Siswa</b><small>Impor dan kelola</small></div>
         <div class="m" data-go="banksoal"><div class="i">📚</div><b>Bank Soal</b><small>Tambah dan lihat paket soal</small></div>
+        <div class="m" data-go="kodesoal"><div class="i">🔑</div><b>Kode Soal</b><small>Buat dan kelola kode remedial</small></div>
+        <div class="m" data-go="nilaikode"><div class="i">🧾</div><b>Nilai Kode</b><small>Nilai siswa per kode</small></div>
         <div class="m" data-go="nilai"><div class="i">✏️</div><b>Input Nilai</b><small>LM, TG, UH, STS, SAS</small></div>
         <div class="m" data-go="ljk"><div class="i">📷</div><b>Koreksi LJK</b><small>Pindai lembar jawaban</small></div>
         <div class="m" data-go="rekap"><div class="i">📊</div><b>Rekap Nilai</b><small>Semua nilai per kelas</small></div>
